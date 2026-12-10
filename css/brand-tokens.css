@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Shared brand tokens — Genoma Institute / Yoga with Lisa Rose / Aethera
+   Change only the color values to retarget this file at another site.
+   ========================================================================== */
+:root{
+  /* type */
+  --font-display:'Space Grotesk', sans-serif;
+  --font-body:'Space Grotesk', sans-serif;
+  --font-mono:'IBM Plex Mono', monospace;
+  --tracking-display:0.03em;
+  --tracking-eyebrow:0.14em;
+  --tracking-label:0.1em;
+
+  /* surface */
+  --bg:#0F1813;
+  --surface:#161F19;
+  --surface-2:#1C271F;
+  --border:#2A362D;
+  --text:#F1F5F2;
+  --text-muted:#93A399;
+
+  /* green — primary accent */
+  --accent:#8FD9B6;
+  --accent-deep:#1F5745;
+  --accent-soft:rgba(143,217,182,0.14);
+
+  /* purple — lux secondary accent, use sparingly as trim, never a large fill */
+  --lux-100:#ECE6F5;
+  --lux-200:#D7C9EC;
+  --lux-300:#BBA3DD;
+  --lux-400:#9B7FC7;
+  --lux-500:#8A63B8;
+  --lux-600:#6E4C96;
+
+  /* shared-but-not-used-by-Genoma, for sibling sites */
+  --rose:#CBA299;
+  --cream:#EDE3D3;
+
+  /* shape + motion */
+  --radius-sm:4px;
+  --radius-md:10px;
+  --radius-lg:16px;
+  --maxw:1180px;
+  --motion-fast:0.2s;
+  --motion-slow:0.7s;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
