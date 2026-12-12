@@ -44,16 +44,28 @@
   /* MILESTONE */
   .milestone{border-bottom:1px solid var(--border);background:var(--surface);}
   .milestone h2{font-size:clamp(1.9rem,3.6vw,2.6rem);}
-  .milestone > .wrap > p{color:var(--text-muted);max-width:540px;margin:14px 0 36px;font-size:1.05rem;}
-  .msplit-bar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--surface-2);border:1px solid var(--border);}
+  .milestone > .wrap > p{color:var(--text-muted);max-width:560px;margin:14px 0 36px;font-size:1.05rem;}
+  .msplit-bar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--surface-2);border:1px solid var(--border);margin-bottom:8px;}
   .msplit-bar span{display:block;height:100%;}
-  .msplit-bar .seg-team{width:80%;background:var(--accent);}
+  .msplit-bar .seg-team{width:32%;background:var(--accent);}
   .msplit-bar .seg-lab{width:20%;background:var(--lux-400);}
-  .msplit-key{display:flex;gap:32px;margin-top:20px;flex-wrap:wrap;}
-  .msplit-key div{display:flex;flex-direction:column;gap:2px;}
-  .msplit-key .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:8px;}
-  .msplit-key .k-name{font-size:0.98rem;color:var(--text);}
-  .msplit-key .k-sub{font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted);}
+  .msplit-bar .seg-compute{width:48%;background:var(--rose);}
+  .msplit-hint{font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);margin-bottom:20px;}
+  .msplit-key{display:flex;flex-direction:column;}
+  .msplit-row{border-top:1px solid var(--border);}
+  .msplit-row:last-child{border-bottom:1px solid var(--border);}
+  .msplit-row summary{list-style:none;cursor:pointer;position:relative;padding:16px 30px 16px 0;display:flex;flex-direction:column;gap:4px;}
+  .msplit-row summary::-webkit-details-marker{display:none;}
+  .msplit-row summary::after{content:'+';position:absolute;right:4px;top:16px;font-family:var(--font-mono);color:var(--text-muted);font-size:1rem;}
+  .msplit-row[open] summary::after{content:'\2212';}
+  .msplit-row summary:hover .k-name{color:var(--accent);}
+  .row-head{display:flex;align-items:center;gap:8px;}
+  .msplit-key .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex-shrink:0;}
+  .msplit-key .k-name{font-size:0.98rem;color:var(--text);transition:color var(--motion-fast) var(--ease);}
+  .msplit-key .k-sub{font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted);padding-left:18px;}
+  .msplit-detail{padding:0 0 20px 18px;margin-left:4px;border-left:2px solid var(--border);}
+  .detail-row{display:flex;justify-content:space-between;gap:16px;font-size:0.9rem;color:var(--text-muted);padding:6px 0;max-width:460px;}
+  .detail-row .num{font-family:var(--font-mono);color:var(--text);white-space:nowrap;}
 
   /* PEOPLE */
   .people-note{font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);margin-top:8px;}
@@ -171,11 +183,43 @@
   <div class="wrap">
     <span class="eyebrow">Our First Milestone</span>
     <h2 class="lowercase" style="margin-top:14px;">Our first milestone: $1 million</h2>
-    <p>It brings the team together and gets the lab started.</p>
-    <div class="msplit-bar"><span class="seg-team"></span><span class="seg-lab"></span></div>
+    <p>It brings the team together, gets the lab started, and powers the AI.</p>
+    <div class="msplit-bar"><span class="seg-team"></span><span class="seg-lab"></span><span class="seg-compute"></span></div>
+    <p class="msplit-hint">Click a line below to see what it covers.</p>
     <div class="msplit-key">
-      <div><span><span class="dot" style="background:var(--accent);"></span><span class="k-name">The team, about $800K</span></span><span class="k-sub">Research staff, benefits and summer interns</span></div>
-      <div><span><span class="dot" style="background:var(--lux-400);"></span><span class="k-name">Starting the lab, about $200K</span></span><span class="k-sub">First equipment and setup</span></div>
+      <details class="msplit-row">
+        <summary>
+          <span class="row-head"><span class="dot" style="background:var(--accent);"></span><span class="k-name">The team, about $320K</span></span>
+          <span class="k-sub">Founder, research associates and summer interns</span>
+        </summary>
+        <div class="msplit-detail">
+          <div class="detail-row"><span>Founder</span><span class="num">$50K</span></div>
+          <div class="detail-row"><span>2 research associates, including benefits and payroll</span><span class="num">$250K</span></div>
+          <div class="detail-row"><span>2 summer interns</span><span class="num">$20K</span></div>
+        </div>
+      </details>
+      <details class="msplit-row">
+        <summary>
+          <span class="row-head"><span class="dot" style="background:var(--lux-400);"></span><span class="k-name">Starting the lab, about $200K</span></span>
+          <span class="k-sub">First equipment and setup</span>
+        </summary>
+        <div class="msplit-detail">
+          <div class="detail-row"><span>Room buildout</span><span class="num">$125K</span></div>
+          <div class="detail-row"><span>PCR, qPCR and RT-PCR</span><span class="num">$50K</span></div>
+          <div class="detail-row"><span>-80&deg; and -20&deg; freezers</span><span class="num">$25K</span></div>
+        </div>
+      </details>
+      <details class="msplit-row">
+        <summary>
+          <span class="row-head"><span class="dot" style="background:var(--rose);"></span><span class="k-name">Powering the AI, about $480K</span></span>
+          <span class="k-sub">GPUs, model credits and cloud</span>
+        </summary>
+        <div class="msplit-detail">
+          <div class="detail-row"><span>GPU server, one-time</span><span class="num">$400K</span></div>
+          <div class="detail-row"><span>Claude credits</span><span class="num">$50K</span></div>
+          <div class="detail-row"><span>AWS cloud access</span><span class="num">$30K</span></div>
+        </div>
+      </details>
     </div>
   </div>
 </section>
