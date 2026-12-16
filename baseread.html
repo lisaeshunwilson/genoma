@@ -6,8 +6,9 @@
   <title>BaseRead | Genoma Institute</title>
   <meta name="description" content="BaseRead is Genoma Institute's open-source tool that turns genetic variant files into plain-language reports.">
   <link rel="canonical" href="https://www.genomainstitute.org/baseread.html">
-  <link rel="icon" type="image/png" href="images/Genoma-Logo.png">
-  <link rel="apple-touch-icon" href="images/Genoma-Logo.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <meta property="og:title" content="BaseRead | Genoma Institute">
   <meta property="og:description" content="BaseRead is Genoma Institute's open-source tool that turns genetic variant files into plain-language reports.">
   <meta property="og:image" content="https://genomainstitute.org/images/Genoma-Logo.png">
@@ -142,6 +143,7 @@
           <p class="text-sm font-semibold text-gray-700">Click to browse or drag VCF file here</p>
           <input type="file" id="vcf-upload" class="hidden" accept=".vcf,.txt">
         </div>
+        <p class="text-xs text-gray-400 mt-3">Your file is read in your browser and is never uploaded. To annotate it, BaseRead sends the variant positions to Ensembl's public VEP service and the annotated results to Anthropic's API for the plain-language summary. Please use de-identified data.</p>
 
         <div class="mt-6 pt-6 border-t border-gray-100">
           <p class="text-sm font-semibold mb-3 text-gray-700">No VCF on hand? Run a curated clinical variant:</p>
