@@ -225,7 +225,7 @@
         <h2 class="lowercase">Privacy, in plain language.</h2>
       </div>
       <div class="privacy-box">
-        <!-- Lisa: confirm whether BaseRead files ever leave the user's device before strengthening this claim. Until confirmed, keep this general. -->
+        <!-- Checked against baseread.html and the live baseread.vercel.app: the uploaded file is parsed in the browser, but extracted variant coordinates are sent to the public Ensembl VEP API, and extracted facts are sent to the Anthropic API for the plain-language summary. Files do not stay entirely on-device, so keep this wording general rather than claiming "never leaves your device." -->
         <p>Privacy-first by design. Please use de-identified data. Contact us about your institution's data requirements.</p>
       </div>
     </div>

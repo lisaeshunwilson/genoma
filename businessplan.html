@@ -31,7 +31,7 @@
   .plan-hero p{color:var(--text-muted);max-width:620px;margin:0 auto;font-size:1.02rem;}
 
   .plan-body{display:grid;grid-template-columns:1fr;gap:0;padding:56px 0;}
-  .plan-layout{display:flex;align-items:flex-start;gap:56px;}
+  .plan-layout{display:flex;align-items:flex-start;gap:56px;min-width:0;}
   .toc-sidebar{display:none;flex-shrink:0;width:220px;position:sticky;top:96px;}
   .toc-sidebar ol{list-style:none;counter-reset:toc;}
   .toc-sidebar li{counter-increment:toc;margin-bottom:4px;}
@@ -63,14 +63,14 @@
   /* TIMELINE: HORIZONTAL */
   .timeline-h{display:flex;overflow-x:auto;gap:0;padding:28px 0 8px;margin:0 -4px;}
   .timeline-h::before{content:none;}
-  .th-item{flex:1 0 170px;position:relative;padding:0 16px 0 0;}
+  .th-item{flex:1 1 140px;min-width:0;position:relative;padding:0 16px 0 0;}
   .th-item .th-line{position:absolute;top:5px;left:0;right:0;height:2px;background:var(--border);}
   .th-item:first-child .th-line{left:12px;}
   .th-item:last-child .th-line{right:calc(100% - 24px);}
-  .th-item .th-dot{position:relative;z-index:1;width:12px;height:12px;border-radius:50%;background:var(--accent);margin-bottom:14px;border:2px solid var(--bg);}
+  .th-item .th-dot{display:block;position:relative;z-index:1;width:12px;height:12px;border-radius:50%;background:var(--accent);margin-bottom:14px;border:2px solid var(--bg);}
   .th-item .th-date{font-family:var(--font-mono);font-size:0.72rem;color:var(--accent);display:block;margin-bottom:6px;}
-  .th-item h4{font-size:0.95rem;margin-bottom:4px;font-weight:600;}
-  .th-item p{color:var(--text-muted);font-size:0.85rem;margin-bottom:0;}
+  .th-item h4{font-size:0.95rem;margin-bottom:4px;font-weight:600;overflow-wrap:anywhere;}
+  .th-item p{color:var(--text-muted);font-size:0.85rem;margin-bottom:0;overflow-wrap:anywhere;}
 
   /* TEAM */
   .role-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:22px 24px;margin-bottom:14px;}
@@ -95,7 +95,11 @@
   }
   @media (max-width:860px){
     .together-grid{grid-template-columns:1fr;}
-    .th-item{flex:1 0 220px;}
+  }
+  @media (max-width:639px){
+    .timeline-h{display:grid;grid-template-columns:1fr 1fr;gap:24px 16px;overflow-x:visible;padding:20px 0 8px;margin:0;}
+    .th-item{padding:0;}
+    .th-item .th-line{display:none;}
   }
 </style>
 </head>
