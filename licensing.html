@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Licensing | Genoma Institute</title>
+<meta name="description" content="License the Read Suite, open, plain-language genomics tools for classrooms, hospitals and research teams. For research and education use only.">
+<link rel="canonical" href="https://www.genomainstitute.org/licensing.html">
+<link rel="icon" type="image/png" href="images/Genoma-Logo.png">
+<link rel="apple-touch-icon" href="images/Genoma-Logo.png">
+<meta property="og:title" content="Licensing | Genoma Institute">
+<meta property="og:description" content="License the Read Suite, open, plain-language genomics tools for classrooms, hospitals and research teams. For research and education use only.">
+<meta property="og:image" content="https://genomainstitute.org/images/Genoma-Logo.png">
+<meta property="og:url" content="https://genomainstitute.org/licensing.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* VIEW TOGGLE */
+  .view-switch{padding:48px 0 0;text-align:center;}
+  .tabs{display:inline-flex;gap:4px;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:4px;}
+  .tab{appearance:none;border:none;background:transparent;color:var(--text-muted);font-family:var(--font-display);font-weight:400;font-size:0.92rem;padding:11px 26px;border-radius:999px;cursor:pointer;transition:background 0.15s,color 0.15s;}
+  .tab:hover{color:var(--text);}
+  .tab[aria-pressed="true"]{background:var(--accent);color:#0C1710;}
+  .tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .tabs-sm .tab{padding:8px 18px;font-size:0.85rem;}
+
+  /* FAQ */
+  .faq-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:20px 24px;margin-bottom:14px;}
+  .faq-item summary{font-family:var(--font-display);font-weight:600;font-size:1.02rem;cursor:pointer;list-style:none;position:relative;padding-right:28px;}
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary::after{content:"+";position:absolute;right:0;top:0;color:var(--accent);font-size:1.2rem;transition:transform 0.2s;}
+  .faq-item[open] summary::after{transform:rotate(45deg);}
+  .faq-item p{color:var(--text-muted);font-size:0.95rem;margin-top:14px;}
+
+  [data-view][id^="view-"]{display:none;}
+  [data-view][id^="view-"].is-active{display:block;}
+
+  .view-hero{padding:72px 0 40px;text-align:center;}
+  .view-hero .eyebrow{display:block;margin-bottom:10px;}
+  .view-hero h1{font-size:clamp(2rem,4.6vw,3.2rem);margin-bottom:18px;}
+  .view-hero p{color:var(--text-muted);max-width:620px;margin:0 auto;font-size:1.05rem;}
+  .view-hero .fine-note{font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);margin-top:16px;}
+
+  /* FOUNDING PARTNER BANNER */
+  .founding-banner-wrap{padding:0 0 10px;}
+
+  /* BILLING TOGGLE */
+  .billing-row{display:flex;flex-direction:column;align-items:center;gap:18px;margin-bottom:48px;}
+
+  /* PRICING CARDS */
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch;}
+  .price-card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:32px 28px;}
+  .price-card.is-popular{border-color:var(--accent);}
+  .price-badge{position:absolute;top:-13px;left:28px;background:var(--accent);color:#0C1710;font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;padding:5px 12px;border-radius:99px;}
+  .price-card h3{font-size:1.25rem;font-weight:500;margin-bottom:10px;}
+  .price-audience{color:var(--text-muted);font-size:0.9rem;min-height:4.2em;margin-bottom:20px;}
+  .price-amount{display:flex;align-items:baseline;gap:6px;margin-bottom:4px;}
+  .price-num{font-family:var(--font-display);font-weight:600;font-size:2.1rem;}
+  .price-period{color:var(--text-muted);font-size:0.9rem;}
+  .price-save{display:inline-block;font-family:var(--font-mono);font-size:0.72rem;color:var(--accent);margin-bottom:22px;}
+  .price-save:empty{display:none;margin-bottom:0;}
+  .price-features{list-style:none;color:var(--text-muted);font-size:0.9rem;margin:0 0 28px;flex-grow:1;}
+  .price-features li{padding:8px 0 8px 22px;position:relative;border-top:1px solid var(--border);}
+  .price-features li:first-child{border-top:none;}
+  .price-features li::before{content:"✓";position:absolute;left:0;color:var(--accent);}
+  .price-cta{justify-content:center;width:100%;text-align:center;}
+
+  /* READ SUITE GRID */
+  .suite-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .suite-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:24px 24px 26px;}
+  .suite-card h3{font-size:1.05rem;font-weight:500;margin-bottom:10px;}
+  .suite-card p{color:var(--text-muted);font-size:0.9rem;}
+  .status-badge{display:inline-block;font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.04em;text-transform:uppercase;padding:4px 10px;border-radius:99px;margin-bottom:12px;}
+  .status-available{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);}
+  .status-development{background:var(--surface-2);color:var(--lux-300);border:1px solid var(--lux-600);}
+  .status-exploring{background:var(--surface-2);color:var(--text-muted);border:1px solid var(--border);}
+  .suite-card .tool-link{display:inline-block;margin-top:10px;font-family:var(--font-mono);font-size:0.8rem;color:var(--accent);}
+  .suite-card .tool-link:hover{text-decoration:underline;}
+  .suite-note{font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted);margin-top:24px;}
+
+  /* PRIVACY */
+  .privacy-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:28px 30px;max-width:720px;}
+  .privacy-box p{color:var(--text-muted);font-size:0.96rem;}
+
+  /* GENOMA VIEW */
+  .genoma-services{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:12px;}
+  .service-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:30px 26px;}
+  .service-card h3{font-size:1.1rem;font-weight:500;margin-bottom:10px;}
+  .service-card p{color:var(--text-muted);font-size:0.9rem;margin-bottom:16px;}
+  .service-price{font-family:var(--font-mono);font-size:0.78rem;color:var(--accent);}
+
+  .licensing-disclaimer{color:var(--text-muted);font-size:0.78rem;max-width:720px;margin-top:8px;}
+
+  @media (max-width:860px){
+    .price-grid{grid-template-columns:1fr;}
+    .price-card[data-tier="institution"]{order:-1;}
+    .suite-grid{grid-template-columns:1fr;}
+    .genoma-services{grid-template-columns:1fr;}
+    .price-audience{min-height:0;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="index.html" class="logo">
+      <img src="images/Genoma-Logo.png" alt="Genoma Institute logo" class="logo-icon">
+      <span class="logo-text">
+        <span class="logo-mark">GENOMA</span>
+        <span class="logo-sub">Institute</span>
+      </span>
+    </a>
+    <div class="navlinks" id="primary-nav">
+      <a href="index.html">Home</a>
+      <a href="index.html#mission">Mission</a>
+      <a href="lab/">Lab</a>
+      <a href="baseread.html">Read Suite</a>
+      <a href="licensing.html">Licensing</a>
+      <a href="hiring.html">Careers</a>
+      <a href="donate.html" class="nav-cta">Donate</a>
+    </div>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
+  </nav>
+</header>
+
+<section class="view-switch">
+  <div class="wrap">
+    <div class="tabs" aria-label="Choose a view">
+      <button type="button" class="tab" id="tab-institute" data-view="institute" aria-pressed="true">Genoma Institute</button>
+      <button type="button" class="tab" id="tab-genoma" data-view="genoma" aria-pressed="false">Genoma</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GENOMA INSTITUTE VIEW ============ -->
+<div data-view="institute" id="view-institute">
+
+  <section class="view-hero">
+    <div class="wrap">
+      <span class="eyebrow">Read Suite Licensing</span>
+      <h1>License the Read Suite.</h1>
+      <p>Open, plain-language genomics tools for classrooms, hospitals and research teams.</p>
+      <p class="fine-note">For research and education use only.</p>
+    </div>
+  </section>
+
+  <section class="founding-banner-wrap">
+    <div class="wrap">
+      <div class="notice-banner">
+        <strong>Founding partner pricing:</strong> 50% off your first year for our first 10 partner institutions, in exchange for feedback and a short testimonial.
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:28px;">
+        <span class="eyebrow">Plans</span>
+        <h2 class="lowercase">Simple, scannable pricing.</h2>
+      </div>
+
+      <div class="billing-row">
+        <div class="tabs tabs-sm" aria-label="Billing period">
+          <button type="button" class="tab" id="tab-monthly" data-billing="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" class="tab" id="tab-annual" data-billing="annual" aria-pressed="false">Annual</button>
+        </div>
+      </div>
+
+      <div class="price-grid" id="price-grid"></div>
+    </div>
+  </section>
+
+  <section id="read-suite" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The Read Suite</span>
+        <h2 class="lowercase">One license. A growing set of tools.</h2>
+      </div>
+      <div class="suite-grid">
+        <div class="suite-card">
+          <span class="status-badge status-available">Available now</span>
+          <h3>BaseRead</h3>
+          <p>Takes VCF files and returns plain-language variant annotations, cross-referencing ClinVar, gnomAD, dbSNP and OMIM.</p>
+          <a href="https://baseread.vercel.app" class="tool-link" target="_blank" rel="noopener">Try BaseRead →</a>
+        </div>
+        <div class="suite-card">
+          <span class="status-badge status-development">In development</span>
+          <h3>RNARead</h3>
+          <p>Plain-language interpretation of RNA sequencing data.</p>
+        </div>
+        <div class="suite-card">
+          <span class="status-badge status-development">In development</span>
+          <h3>EnsembleRead</h3>
+          <p>Compares results across multiple variant callers in one plain-language report.</p>
+        </div>
+        <div class="suite-card">
+          <span class="status-badge status-development">In development</span>
+          <h3>mtDNA Read</h3>
+          <p>Plain-language interpretation of mitochondrial DNA variants.</p>
+        </div>
+        <div class="suite-card">
+          <span class="status-badge status-exploring">Exploring</span>
+          <h3>ImmunoRead</h3>
+          <p>Interpreting immune-related genetic data.</p>
+        </div>
+        <div class="suite-card">
+          <span class="status-badge status-exploring">Exploring</span>
+          <h3>NeuroRead</h3>
+          <p>Interpreting neurological data.</p>
+        </div>
+      </div>
+      <p class="suite-note">Every license includes new Read Suite tools as they launch.</p>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:28px;">
+        <span class="eyebrow">Privacy</span>
+        <h2 class="lowercase">Privacy, in plain language.</h2>
+      </div>
+      <div class="privacy-box">
+        <!-- Lisa: confirm whether BaseRead files ever leave the user's device before strengthening this claim. Until confirmed, keep this general. -->
+        <p>Privacy-first by design. Please use de-identified data. Contact us about your institution's data requirements.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="border-top:1px solid var(--border);">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:28px;">
+        <span class="eyebrow">FAQ</span>
+        <h2 class="lowercase">Questions we hear often.</h2>
+      </div>
+      <details class="faq-item">
+        <summary>Which tier is right for us?</summary>
+        <p>Community fits public schools, community colleges, and nonprofit and safety-net hospitals. Institution, our most popular tier, fits private colleges and universities, research institutes and private hospitals. Clinic and Enterprise fits longevity clinics, biotech and corporations with custom needs. If you are not sure, contact us and we will help you find the right fit.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What does "research and education use only" mean?</summary>
+        <p>BaseRead is not a diagnostic tool and is not for clinical decision-making. It is built for teaching, learning and research.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How does founding partner pricing work?</summary>
+        <p>Our first 10 partner institutions get 50% off their first year, in exchange for feedback and a short testimonial that helps us improve the Read Suite for everyone who comes after.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can we pay annually?</summary>
+        <p>Yes. Annual billing is 10 months of the monthly price, so you get 2 months free. Clinic and Enterprise annual pricing is handled directly, so please contact us.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is BaseRead HIPAA compliant?</summary>
+        <p>Not yet. Please use de-identified data for now. Contact us about your institution's specific needs.</p>
+      </details>
+    </div>
+  </section>
+
+  <section style="padding:40px 0 60px;">
+    <div class="wrap">
+      <p class="licensing-disclaimer">The Read Suite is for research and education use only. It is not intended for diagnostic use or clinical decision-making. Genoma Institute is a California nonprofit public benefit corporation.</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ GENOMA (FOR-PROFIT, PLANNED) VIEW ============ -->
+<div data-view="genoma" id="view-genoma">
+
+  <section class="view-hero">
+    <div class="wrap">
+      <span class="eyebrow">Launching 2027</span>
+      <h1>Genoma: enzyme testing and improvement for industry.</h1>
+      <p>Genoma is the planned for-profit company alongside Genoma Institute, the way OpenAI works alongside the OpenAI Foundation. It will offer life science companies a way to test and improve gene editing enzymes, using AI-guided design and standardized benchmarks.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="genoma-services">
+        <div class="service-card">
+          <h3>Benchmark testing</h3>
+          <p>Standardized testing of enzyme activity and specificity.</p>
+          <span class="service-price">Pricing on request</span>
+        </div>
+        <div class="service-card">
+          <h3>Enzyme improvement projects</h3>
+          <p>AI-guided rounds of design and testing.</p>
+          <span class="service-price">Pricing on request</span>
+        </div>
+        <div class="service-card">
+          <h3>Partnerships</h3>
+          <p>Longer-term research and development collaborations.</p>
+          <span class="service-price">Pricing on request</span>
+        </div>
+      </div>
+      <div class="btn-row" style="justify-content:center;margin-top:36px;">
+        <a href="#" class="btn btn-primary" id="genoma-cta">Start a conversation →</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="logo">
+      <img src="images/Genoma-Logo.png" alt="Genoma Institute logo" class="logo-icon-lg">
+      <span class="logo-text">
+        <span class="logo-mark">GENOMA</span>
+        <span class="logo-sub">Institute</span>
+      </span>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#mission">Mission</a>
+      <a href="team.html">Team</a>
+      <a href="baseread.html">Read Suite</a>
+      <a href="licensing.html">Licensing</a>
+      <a href="hiring.html">Careers</a>
+      <a href="index.html#contact">Partner With Us</a>
+      <a href="donate.html">Donate</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+    <div class="footer-meta">
+      <span class="footer-copy">© 2026 Genoma Institute</span>
+      <address class="footer-address"><a href="https://maps.google.com/?q=2170+Dwight+Way,+Berkeley,+CA+94704" target="_blank" rel="noopener">2170 Dwight Way, Berkeley, CA 94704</a></address>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+/* =====================================================================
+   CONFIG. Edit prices, seat counts and analysis limits here only.
+   Everything in the pricing cards is rendered from this object.
+   ===================================================================== */
+const LICENSING = {
+  requestEmail: "lisa@genomainstitute.org",
+  annualMonths: 10,
+  tiers: [
+    {
+      id: "community",
+      name: "Community",
+      audience: "For public schools, community colleges, and nonprofit and safety-net hospitals.",
+      monthlyPrice: 200,
+      priceIsFrom: false,
+      annualContactUs: false,
+      seats: 5,
+      analysesPerMonth: 50,
+      mostPopular: false,
+      features: [
+        "BaseRead",
+        "Up to {seats} seats",
+        "Up to {analyses} VCF analyses per month",
+        "Classroom-ready guides",
+        "Email support",
+        "Early access to new Read Suite tools"
+      ]
+    },
+    {
+      id: "institution",
+      name: "Institution",
+      audience: "For private colleges and universities, research institutes and private hospitals.",
+      monthlyPrice: 500,
+      priceIsFrom: false,
+      annualContactUs: false,
+      seats: 20,
+      analysesPerMonth: 250,
+      mostPopular: true,
+      features: [
+        "Everything in Community",
+        "Up to {seats} seats",
+        "Up to {analyses} VCF analyses per month",
+        "An onboarding session with our team",
+        "Priority support"
+      ]
+    },
+    {
+      id: "clinic-enterprise",
+      name: "Clinic and Enterprise",
+      audience: "For longevity clinics, biotech and corporations.",
+      monthlyPrice: 1000,
+      priceIsFrom: true,
+      annualContactUs: true,
+      seats: null,
+      analysesPerMonth: null,
+      mostPopular: false,
+      features: [
+        "Everything in Institution",
+        "Custom seats and volume",
+        "Dedicated support",
+        "Custom onboarding",
+        "Input on our roadmap"
+      ]
+    }
+  ]
+};
+
+(function(){
+  const fmtMoney = n => "$" + n.toLocaleString("en-US");
+
+  function fillFeature(text, tier){
+    return text
+      .replace("{seats}", tier.seats)
+      .replace("{analyses}", tier.analysesPerMonth);
+  }
+
+  function renderCards(billing){
+    const grid = document.getElementById("price-grid");
+    grid.innerHTML = "";
+    LICENSING.tiers.forEach(tier => {
+      const card = document.createElement("div");
+      card.className = "price-card" + (tier.mostPopular ? " is-popular" : "");
+      card.dataset.tier = tier.id;
+
+      let amountHtml, saveHtml = "";
+      if (billing === "annual" && tier.annualContactUs){
+        amountHtml = `<span class="price-num">Contact us</span>`;
+      } else if (billing === "annual"){
+        const annualTotal = tier.monthlyPrice * LICENSING.annualMonths;
+        amountHtml = `<span class="price-num">${(tier.priceIsFrom ? "From " : "") + fmtMoney(annualTotal)}</span><span class="price-period">/year</span>`;
+        saveHtml = "Save 2 months";
+      } else {
+        amountHtml = `<span class="price-num">${(tier.priceIsFrom ? "From " : "") + fmtMoney(tier.monthlyPrice)}</span><span class="price-period">/month</span>`;
+      }
+
+      const subject = encodeURIComponent("Read Suite license: " + tier.name);
+      const mailto = "mailto:" + LICENSING.requestEmail + "?subject=" + subject;
+
+      card.innerHTML = `
+        ${tier.mostPopular ? '<span class="price-badge">Most popular</span>' : ''}
+        <h3>${tier.name}</h3>
+        <p class="price-audience">${tier.audience}</p>
+        <div class="price-amount">${amountHtml}</div>
+        <span class="price-save">${saveHtml}</span>
+        <ul class="price-features">${tier.features.map(f => `<li>${fillFeature(f, tier)}</li>`).join("")}</ul>
+        <a href="${mailto}" class="btn btn-primary price-cta">Request a license →</a>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  const billingTabs = document.querySelectorAll('[data-billing]');
+  billingTabs.forEach(btn => {
+    btn.addEventListener("click", () => {
+      billingTabs.forEach(b => b.setAttribute("aria-pressed", "false"));
+      btn.setAttribute("aria-pressed", "true");
+      renderCards(btn.dataset.billing);
+    });
+  });
+
+  renderCards("monthly");
+
+  document.getElementById("genoma-cta").href =
+    "mailto:" + LICENSING.requestEmail + "?subject=" + encodeURIComponent("Genoma partnership inquiry");
+})();
+
+/* VIEW TOGGLE: Genoma Institute / Genoma, synced to the URL hash */
+(function(){
+  const viewTabs = document.querySelectorAll('[data-view].tab');
+  const viewPanels = document.querySelectorAll('[data-view][id^="view-"]');
+
+  function setView(view, updateHash){
+    viewTabs.forEach(t => t.setAttribute("aria-pressed", String(t.dataset.view === view)));
+    viewPanels.forEach(p => p.classList.toggle("is-active", p.dataset.view === view));
+    if (updateHash){
+      history.replaceState(null, "", "#" + view);
+    }
+  }
+
+  viewTabs.forEach(tab => {
+    tab.addEventListener("click", () => setView(tab.dataset.view, true));
+  });
+
+  const initial = window.location.hash === "#genoma" ? "genoma" : "institute";
+  setView(initial, false);
+})();
+</script>
+
+</body>
+</html>

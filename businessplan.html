@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Plan | Genoma Institute</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="images/Genoma-Logo.png">
+<link rel="apple-touch-icon" href="images/Genoma-Logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .draft-row{text-align:center;padding:40px 0 0;}
+  .draft-badge{display:inline-block;font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);border:1px dashed var(--border);padding:6px 14px;border-radius:99px;}
+
+  .view-switch{padding:22px 0 0;text-align:center;}
+  .tabs{display:inline-flex;gap:4px;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:4px;}
+  .tab{appearance:none;border:none;background:transparent;color:var(--text-muted);font-family:var(--font-display);font-weight:400;font-size:0.92rem;padding:11px 26px;border-radius:999px;cursor:pointer;transition:background 0.15s,color 0.15s;}
+  .tab:hover{color:var(--text);}
+  .tab[aria-pressed="true"]{background:var(--accent);color:#0C1710;}
+  .tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .tabs-sm .tab{padding:8px 18px;font-size:0.85rem;}
+
+  [data-view][id^="view-"]{display:none;}
+  [data-view][id^="view-"].is-active{display:block;}
+
+  .plan-hero{padding:36px 0 48px;text-align:center;border-bottom:1px solid var(--border);}
+  .plan-hero h1{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:14px;}
+  .plan-hero p{color:var(--text-muted);max-width:620px;margin:0 auto;font-size:1.02rem;}
+
+  .plan-body{display:grid;grid-template-columns:1fr;gap:0;padding:56px 0;}
+  .plan-layout{display:flex;align-items:flex-start;gap:56px;}
+  .toc-sidebar{display:none;flex-shrink:0;width:220px;position:sticky;top:96px;}
+  .toc-sidebar ol{list-style:none;counter-reset:toc;}
+  .toc-sidebar li{counter-increment:toc;margin-bottom:4px;}
+  .toc-sidebar button{appearance:none;background:none;border:none;text-align:left;width:100%;padding:8px 10px;font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted);cursor:pointer;border-radius:var(--radius-sm);transition:color .15s,background .15s;}
+  .toc-sidebar button::before{content:counter(toc) ". ";color:var(--accent);}
+  .toc-sidebar button:hover{color:var(--text);background:var(--surface);}
+  .plan-main{flex:1;min-width:0;max-width:760px;}
+
+  .plan-section{padding-bottom:64px;margin-bottom:64px;border-bottom:1px solid var(--border);}
+  .plan-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .plan-section h2{font-size:clamp(1.5rem,3vw,1.9rem);margin-bottom:16px;}
+  .plan-section p{color:var(--text-muted);font-size:1rem;margin-bottom:14px;}
+  .plan-section ul{color:var(--text-muted);font-size:1rem;margin:0 0 14px 20px;}
+  .plan-section li{margin-bottom:6px;}
+
+  .illustrative-tag{display:inline-block;font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.05em;text-transform:uppercase;color:var(--lux-300);border:1px solid var(--lux-600);background:var(--surface-2);padding:3px 10px;border-radius:99px;margin-left:8px;vertical-align:middle;}
+
+  /* REVENUE CALCULATOR */
+  .calc-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:28px 30px;margin-top:8px;}
+  .calc-slider-row{margin-bottom:20px;}
+  .calc-slider-row label{display:flex;justify-content:space-between;font-size:0.92rem;margin-bottom:8px;}
+  .calc-slider-row .count{font-family:var(--font-mono);color:var(--accent);}
+  .calc-slider-row input[type="range"]{width:100%;accent-color:var(--accent);}
+  .calc-billing{margin:22px 0;}
+  .calc-result{border-top:1px solid var(--border);padding-top:20px;margin-top:10px;}
+  .calc-result .amt{font-family:var(--font-display);font-weight:600;font-size:2rem;color:var(--accent);}
+  .calc-result .lbl{color:var(--text-muted);font-size:0.88rem;margin-top:4px;}
+
+  /* TIMELINE: HORIZONTAL */
+  .timeline-h{display:flex;overflow-x:auto;gap:0;padding:28px 0 8px;margin:0 -4px;}
+  .timeline-h::before{content:none;}
+  .th-item{flex:1 0 170px;position:relative;padding:0 16px 0 0;}
+  .th-item .th-line{position:absolute;top:5px;left:0;right:0;height:2px;background:var(--border);}
+  .th-item:first-child .th-line{left:12px;}
+  .th-item:last-child .th-line{right:calc(100% - 24px);}
+  .th-item .th-dot{position:relative;z-index:1;width:12px;height:12px;border-radius:50%;background:var(--accent);margin-bottom:14px;border:2px solid var(--bg);}
+  .th-item .th-date{font-family:var(--font-mono);font-size:0.72rem;color:var(--accent);display:block;margin-bottom:6px;}
+  .th-item h4{font-size:0.95rem;margin-bottom:4px;font-weight:600;}
+  .th-item p{color:var(--text-muted);font-size:0.85rem;margin-bottom:0;}
+
+  /* TEAM */
+  .role-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:22px 24px;margin-bottom:14px;}
+  .role-card h4{font-size:1rem;margin-bottom:6px;}
+  .role-card p{color:var(--text-muted);font-size:0.9rem;margin-bottom:0;}
+
+  /* FUNDING LINKS */
+  .funding-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;}
+
+  /* HOW WE WORK TOGETHER */
+  .together-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:18px;}
+  .together-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:26px 24px;}
+  .together-card.inst{border-color:var(--accent);}
+  .together-card.co{border-color:var(--lux-500);}
+  .together-card h4{font-size:1.02rem;margin-bottom:10px;}
+  .together-card ul{color:var(--text-muted);font-size:0.9rem;margin:0 0 0 18px;}
+  .together-note{color:var(--text-muted);font-size:0.88rem;}
+  .together-flag{font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted);margin-top:14px;}
+
+  @media (min-width:1040px){
+    .toc-sidebar{display:block;}
+  }
+  @media (max-width:860px){
+    .together-grid{grid-template-columns:1fr;}
+    .th-item{flex:1 0 220px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="index.html" class="logo">
+      <img src="images/Genoma-Logo.png" alt="Genoma Institute logo" class="logo-icon">
+      <span class="logo-text">
+        <span class="logo-mark">GENOMA</span>
+        <span class="logo-sub">Institute</span>
+      </span>
+    </a>
+    <div class="navlinks" id="primary-nav">
+      <a href="index.html">Home</a>
+      <a href="index.html#mission">Mission</a>
+      <a href="lab/">Lab</a>
+      <a href="baseread.html">Read Suite</a>
+      <a href="licensing.html">Licensing</a>
+      <a href="hiring.html">Careers</a>
+      <a href="donate.html" class="nav-cta">Donate</a>
+    </div>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
+  </nav>
+</header>
+
+<div class="draft-row">
+  <span class="draft-badge" id="draft-label">Preliminary draft, December 2026</span>
+</div>
+
+<section class="view-switch">
+  <div class="wrap">
+    <div class="tabs" aria-label="Choose a plan">
+      <button type="button" class="tab" id="tab-institute" data-view="institute" aria-pressed="true">Genoma Institute (nonprofit)</button>
+      <button type="button" class="tab" id="tab-genoma" data-view="genoma" aria-pressed="false">Genoma (for-profit, planned)</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GENOMA INSTITUTE (NONPROFIT) PLAN ============ -->
+<div data-view="institute" id="view-institute">
+
+  <section class="plan-hero">
+    <div class="wrap">
+      <span class="eyebrow">Business Plan</span>
+      <h1 style="margin-top:14px;">Genoma Institute</h1>
+      <p>A nonprofit making genomic science accessible through education and open-source tools.</p>
+    </div>
+  </section>
+
+  <section class="plan-body">
+    <div class="wrap plan-layout">
+      <aside class="toc-sidebar" aria-label="Table of contents">
+        <ol>
+          <li><button type="button" data-goto="summary">Summary</button></li>
+          <li><button type="button" data-goto="problem">The problem</button></li>
+          <li><button type="button" data-goto="solution">Our solution</button></li>
+          <li><button type="button" data-goto="who">Who we serve</button></li>
+          <li><button type="button" data-goto="revenue">Revenue model</button></li>
+          <li><button type="button" data-goto="gtm">Go-to-market</button></li>
+          <li><button type="button" data-goto="milestones">Milestones</button></li>
+          <li><button type="button" data-goto="team">Team</button></li>
+          <li><button type="button" data-goto="funding">Funding and budget</button></li>
+          <li><button type="button" data-goto="risks">Risks and how we manage them</button></li>
+          <li><button type="button" data-goto="ask">The ask</button></li>
+        </ol>
+      </aside>
+
+      <main class="plan-main">
+
+        <article class="plan-section" data-section="summary">
+          <h2>Summary</h2>
+          <p>Genoma Institute makes genomic science accessible through education and open-source tools. We are based in Berkeley, California. Our first product line is the Read Suite, a set of plain-language tools for interpreting biological data, starting with BaseRead.</p>
+        </article>
+
+        <article class="plan-section" data-section="problem">
+          <h2>The problem</h2>
+          <p>Genomic data is growing fast, but interpreting it takes specialized training that most classrooms, community hospitals and small research teams do not have.</p>
+        </article>
+
+        <article class="plan-section" data-section="solution">
+          <h2>Our solution</h2>
+          <p>The Read Suite. BaseRead, available now, turns VCF files into plain-language variant annotations using ClinVar, gnomAD, dbSNP and OMIM. Coming next: RNARead, EnsembleRead and mtDNA Read, then ImmunoRead and NeuroRead.</p>
+          <p>The Read Suite is for research and education use only.</p>
+        </article>
+
+        <article class="plan-section" data-section="who">
+          <h2>Who we serve</h2>
+          <ul>
+            <li>Colleges and universities. One liberal arts college is already interested in licensing BaseRead.</li>
+            <li>Public schools and community colleges.</li>
+            <li>Nonprofit and safety-net hospitals.</li>
+            <li>Research institutes.</li>
+            <li>Clinics.</li>
+          </ul>
+        </article>
+
+        <article class="plan-section" data-section="revenue">
+          <h2>Revenue model</h2>
+          <p>Read Suite licensing in three tiers: Community at $200 a month, Institution at $500 a month, and Clinic and Enterprise starting at $1,000 a month. Annual billing is 10 months of the monthly price, so customers get 2 months free. Alongside licensing, we raise grants, individual donations and corporate giving.</p>
+
+          <h3 style="font-size:1.05rem;font-weight:500;margin-bottom:12px;">Revenue calculator<span class="illustrative-tag">Illustrative</span></h3>
+          <div class="calc-box">
+            <div class="calc-slider-row">
+              <label><span>Community customers</span><span class="count" id="calc-community-count">0</span></label>
+              <input type="range" id="calc-community" min="0" max="40" value="0">
+            </div>
+            <div class="calc-slider-row">
+              <label><span>Institution customers</span><span class="count" id="calc-institution-count">0</span></label>
+              <input type="range" id="calc-institution" min="0" max="40" value="0">
+            </div>
+            <div class="calc-slider-row">
+              <label><span>Clinic and Enterprise customers</span><span class="count" id="calc-clinic-count">0</span></label>
+              <input type="range" id="calc-clinic" min="0" max="40" value="0">
+            </div>
+            <div class="calc-billing">
+              <div class="tabs tabs-sm" aria-label="Billing period">
+                <button type="button" class="tab" id="calc-tab-monthly" data-calc-billing="monthly" aria-pressed="true">Monthly</button>
+                <button type="button" class="tab" id="calc-tab-annual" data-calc-billing="annual" aria-pressed="false">Annual</button>
+              </div>
+            </div>
+            <div class="calc-result">
+              <div class="amt" id="calc-amount">$0</div>
+              <div class="lbl">Estimated annual licensing revenue</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="plan-section" data-section="gtm">
+          <h2>Go-to-market</h2>
+          <ul>
+            <li>Founding partner pricing: 50% off year one for our first 10 partners.</li>
+            <li>Customer discovery calls with colleges and hospitals.</li>
+            <li>Conference presentations.</li>
+            <li>A pipeline of undergraduate fellows who build and teach the tools.</li>
+          </ul>
+        </article>
+
+        <article class="plan-section" data-section="milestones">
+          <h2>Milestones</h2>
+          <div class="timeline-h" id="institute-timeline"></div>
+        </article>
+
+        <article class="plan-section" data-section="team">
+          <h2>Team</h2>
+          <div class="team-card" style="margin-bottom:20px;">
+            <img src="images/dr-lisa-eshun-wilson.jpg" alt="Dr. Lisa Eshun-Wilson" style="width:88px;height:88px;border-radius:50%;object-fit:cover;flex-shrink:0;">
+            <div>
+              <h3>Lisa Eshun-Wilson, PhD</h3>
+              <span class="team-role">Founder and Executive Director</span>
+              <p>Lisa is a structural biologist with a PhD in Molecular and Cell Biology from UC Berkeley. She has co-first-authored two papers in Science, completed her postdoctoral work at Scripps Research, and was a scientist at the AI protein design company Profluent Bio.</p>
+            </div>
+          </div>
+          <div class="role-card">
+            <h4>Research Associate</h4>
+            <p>Supports development of the Read Suite and the CALI competition benchmark.</p>
+          </div>
+          <div class="role-card">
+            <h4>Summer Fellows, incoming</h4>
+            <p>An undergraduate cohort who build and teach the Read Suite tools.</p>
+          </div>
+        </article>
+
+        <article class="plan-section" data-section="funding">
+          <h2>Funding and budget</h2>
+          <p>Our year one budget is about $2.8M across people, compute, lab equipment and the CALI competition. For the full breakdown, see our funding page and our roadmap.</p>
+          <div class="funding-links">
+            <a href="donate.html" class="btn btn-secondary">Funding page →</a>
+            <a href="gantt.html" class="btn btn-secondary">Roadmap →</a>
+          </div>
+        </article>
+
+        <article class="plan-section" data-section="risks">
+          <h2>Risks and how we manage them</h2>
+          <ul>
+            <li><strong>Data privacy.</strong> The Read Suite is for research and education use, and we ask customers to use de-identified data.</li>
+            <li><strong>Database licensing for commercial use.</strong> Some of the databases we reference have their own terms for commercial use, which we track as our customer base grows.</li>
+            <li><strong>Competition from free academic tools.</strong> Our edge is plain language, teaching materials, and support from working scientists.</li>
+            <li><strong>Small team capacity.</strong> We grow our team and our fellow pipeline carefully, in step with revenue and funding.</li>
+          </ul>
+        </article>
+
+        <article class="plan-section" data-section="ask">
+          <h2>The ask</h2>
+          <p>We are looking for founding partners, funders and advisors to help us build the Read Suite and grow Genoma Institute.</p>
+          <div class="btn-row">
+            <a href="#" class="btn btn-primary" id="institute-ask-cta">Get in touch →</a>
+          </div>
+        </article>
+
+      </main>
+    </div>
+  </section>
+
+  <section style="border-top:1px solid var(--border);padding:64px 0;">
+    <div class="wrap" style="max-width:760px;">
+      <div class="section-head" style="margin-bottom:28px;">
+        <span class="eyebrow">How We Work Together</span>
+        <h2 class="lowercase">How Genoma Institute and Genoma work together.</h2>
+      </div>
+      <div class="together-grid">
+        <div class="together-card inst">
+          <h4>Genoma Institute, nonprofit</h4>
+          <ul>
+            <li>Open tools, like the Read Suite</li>
+            <li>Education and fellowships</li>
+            <li>The CALI competition</li>
+          </ul>
+        </div>
+        <div class="together-card co">
+          <h4>Genoma, for-profit, planned</h4>
+          <ul>
+            <li>Enzyme testing and improvement services for industry</li>
+          </ul>
+        </div>
+      </div>
+      <p class="together-note">The two stay separate: separate boards, separate finances, and clear written agreements for anything they share.</p>
+      <p class="together-flag">Genoma is not yet incorporated.</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ GENOMA (FOR-PROFIT, PLANNED) PLAN ============ -->
+<div data-view="genoma" id="view-genoma">
+
+  <section class="plan-hero">
+    <div class="wrap">
+      <span class="eyebrow">Business Plan</span>
+      <h1 style="margin-top:14px;">Genoma</h1>
+      <p>A planned for-profit company alongside Genoma Institute, selling enzyme testing and improvement services to life science companies.</p>
+    </div>
+  </section>
+
+  <section class="plan-body">
+    <div class="wrap plan-layout">
+      <aside class="toc-sidebar" aria-label="Table of contents">
+        <ol>
+          <li><button type="button" data-goto="summary">Summary</button></li>
+          <li><button type="button" data-goto="problem">The problem</button></li>
+          <li><button type="button" data-goto="solution">Our solution</button></li>
+          <li><button type="button" data-goto="who">Who we serve</button></li>
+          <li><button type="button" data-goto="revenue">Revenue model</button></li>
+          <li><button type="button" data-goto="gtm">Go-to-market</button></li>
+          <li><button type="button" data-goto="milestones">Milestones</button></li>
+          <li><button type="button" data-goto="team">Team</button></li>
+          <li><button type="button" data-goto="funding">Funding and budget</button></li>
+          <li><button type="button" data-goto="risks">Risks and how we manage them</button></li>
+          <li><button type="button" data-goto="ask">The ask</button></li>
+        </ol>
+      </aside>
+
+      <main class="plan-main">
+
+        <article class="plan-section" data-section="summary">
+          <h2>Summary</h2>
+          <p>Genoma is a planned public benefit corporation that will spin out from Genoma Institute, modeled on OpenAI and the OpenAI Foundation. It will sell enzyme testing and improvement services to life science companies.</p>
+        </article>
+
+        <article class="plan-section" data-section="problem">
+          <h2>The problem</h2>
+          <p>Companies that develop gene editing and molecular biology enzymes need faster, standardized ways to test activity and specificity and to improve their enzymes. In-house testing is slow and hard to compare across programs.</p>
+        </article>
+
+        <article class="plan-section" data-section="solution">
+          <h2>Our solution</h2>
+          <p>A testing and improvement platform combining AI-guided enzyme design with standardized benchmark assays, built on the benchmark Genoma Institute is developing for its open CALI competition. We keep our public description general: gene editing enzymes, not any specific enzyme class.</p>
+        </article>
+
+        <article class="plan-section" data-section="who">
+          <h2>Who we serve</h2>
+          <p>Life science tools and reagent companies, gene therapy and biotech companies.</p>
+          <p>A major life science tools company has expressed interest in an enzyme testing platform.</p>
+        </article>
+
+        <article class="plan-section" data-section="revenue">
+          <h2>Revenue model</h2>
+          <p>Fee-for-service benchmark testing, milestone-based enzyme improvement projects, and longer-term partnerships with potential licensing of improved enzymes. Pricing on request.</p>
+        </article>
+
+        <article class="plan-section" data-section="gtm">
+          <h2>Go-to-market</h2>
+          <p>We start with one anchor industry partner as a paid pilot, publish benchmark results, and expand to more tools companies from there.</p>
+        </article>
+
+        <article class="plan-section" data-section="milestones">
+          <h2>Milestones</h2>
+          <div class="timeline-h" id="genoma-timeline"></div>
+        </article>
+
+        <article class="plan-section" data-section="team">
+          <h2>Team</h2>
+          <div class="team-card" style="margin-bottom:20px;">
+            <img src="images/dr-lisa-eshun-wilson.jpg" alt="Dr. Lisa Eshun-Wilson" style="width:88px;height:88px;border-radius:50%;object-fit:cover;flex-shrink:0;">
+            <div>
+              <h3>Lisa Eshun-Wilson, PhD</h3>
+              <span class="team-role">Founder</span>
+              <p>Lisa is a structural biologist with a PhD in Molecular and Cell Biology from UC Berkeley. She has co-first-authored two papers in Science, completed her postdoctoral work at Scripps Research, and was a scientist at the AI protein design company Profluent Bio.</p>
+            </div>
+          </div>
+          <div class="role-card">
+            <h4>Hiring: scientists in enzyme engineering and assay development</h4>
+            <p>Building out the team as the platform and our first pilots grow.</p>
+          </div>
+        </article>
+
+        <article class="plan-section" data-section="funding">
+          <h2>Funding and budget</h2>
+          <p>We plan to pursue NSF SBIR/STTR funding, which requires a for-profit lead, alongside a pre-seed investment round. We are not sharing dollar amounts at this stage.</p>
+        </article>
+
+        <article class="plan-section" data-section="risks">
+          <h2>Risks and how we manage them</h2>
+          <ul>
+            <li><strong>Assay development timelines.</strong> Standardized assays take careful validation, and we build in time for that.</li>
+            <li><strong>Lab capacity.</strong> We start small, in a Berkeley coworking space, and grow capacity with demand.</li>
+            <li><strong>Keeping the nonprofit and for-profit clearly separate.</strong> Separate boards, separate finances, and written agreements for anything the two share.</li>
+          </ul>
+        </article>
+
+        <article class="plan-section" data-section="ask">
+          <h2>The ask</h2>
+          <p>We are looking for industry partners for a pilot, and for investors who want to help us build this platform.</p>
+          <div class="btn-row">
+            <a href="#" class="btn btn-primary" id="genoma-ask-cta">Get in touch →</a>
+          </div>
+        </article>
+
+      </main>
+    </div>
+  </section>
+
+  <section style="border-top:1px solid var(--border);padding:64px 0;">
+    <div class="wrap" style="max-width:760px;">
+      <div class="section-head" style="margin-bottom:28px;">
+        <span class="eyebrow">How We Work Together</span>
+        <h2 class="lowercase">How Genoma Institute and Genoma work together.</h2>
+      </div>
+      <div class="together-grid">
+        <div class="together-card inst">
+          <h4>Genoma Institute, nonprofit</h4>
+          <ul>
+            <li>Open tools, like the Read Suite</li>
+            <li>Education and fellowships</li>
+            <li>The CALI competition</li>
+          </ul>
+        </div>
+        <div class="together-card co">
+          <h4>Genoma, for-profit, planned</h4>
+          <ul>
+            <li>Enzyme testing and improvement services for industry</li>
+          </ul>
+        </div>
+      </div>
+      <p class="together-note">The two stay separate: separate boards, separate finances, and clear written agreements for anything they share.</p>
+      <p class="together-flag">Genoma is not yet incorporated.</p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="logo">
+      <img src="images/Genoma-Logo.png" alt="Genoma Institute logo" class="logo-icon-lg">
+      <span class="logo-text">
+        <span class="logo-mark">GENOMA</span>
+        <span class="logo-sub">Institute</span>
+      </span>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#mission">Mission</a>
+      <a href="team.html">Team</a>
+      <a href="baseread.html">Read Suite</a>
+      <a href="licensing.html">Licensing</a>
+      <a href="hiring.html">Careers</a>
+      <a href="index.html#contact">Partner With Us</a>
+      <a href="donate.html">Donate</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+    <div class="footer-meta">
+      <span class="footer-copy">© 2026 Genoma Institute</span>
+      <address class="footer-address"><a href="https://maps.google.com/?q=2170+Dwight+Way,+Berkeley,+CA+94704" target="_blank" rel="noopener">2170 Dwight Way, Berkeley, CA 94704</a></address>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+/* =====================================================================
+   CONFIG. Edit prices, customer counts and dates here only.
+   ===================================================================== */
+const BUSINESS_PLAN = {
+  contactEmail: "lisa@genomainstitute.org",
+  annualMonths: 10,
+  tiers: {
+    community: { monthlyPrice: 200 },
+    institution: { monthlyPrice: 500 },
+    clinic: { monthlyPrice: 1000 }
+  },
+  calcDefaults: { community: 6, institution: 3, clinic: 1 },
+  milestones: {
+    institute: [
+      { date: "2027", title: "First founding partners", desc: "Our first partner institutions sign on for founding partner pricing." },
+      { date: "Summer 2027", title: "Fellowship cohort", desc: "Our first undergraduate summer fellowship cohort joins." },
+      { date: "2027", title: "BaseRead preprint", desc: "We publish the BaseRead preprint." },
+      { date: "July 2027", title: "ISMB/ECCB 2027", desc: "We present BaseRead at ISMB/ECCB 2027 in Copenhagen." },
+      { date: "2027", title: "Next Read Suite tool", desc: "We launch the next tool in the Read Suite." }
+    ],
+    genoma: [
+      { date: "Spring 2027", title: "Legal structure", desc: "Genoma's legal structure is set up." },
+      { date: "2027", title: "Wet lab", desc: "A small wet lab opens at our Berkeley coworking space." },
+      { date: "2027", title: "First paid pilot", desc: "Our first anchor industry partner begins a paid pilot." },
+      { date: "2027", title: "NSF SBIR application", desc: "We submit our NSF SBIR application." },
+      { date: "2027", title: "Pre-seed round", desc: "We raise a pre-seed investment round." }
+    ]
+  }
+};
+
+(function(){
+  document.getElementById("institute-ask-cta").href =
+    "mailto:" + BUSINESS_PLAN.contactEmail + "?subject=" + encodeURIComponent("Genoma Institute: funding and partnership");
+  document.getElementById("genoma-ask-cta").href =
+    "mailto:" + BUSINESS_PLAN.contactEmail + "?subject=" + encodeURIComponent("Genoma: investor and partner inquiry");
+})();
+
+/* TIMELINES */
+(function(){
+  function renderTimeline(containerId, items){
+    const el = document.getElementById(containerId);
+    el.innerHTML = items.map(it => `
+      <div class="th-item">
+        <span class="th-line"></span>
+        <span class="th-dot"></span>
+        <span class="th-date">${it.date}</span>
+        <h4>${it.title}</h4>
+        <p>${it.desc}</p>
+      </div>
+    `).join("");
+  }
+  renderTimeline("institute-timeline", BUSINESS_PLAN.milestones.institute);
+  renderTimeline("genoma-timeline", BUSINESS_PLAN.milestones.genoma);
+})();
+
+/* REVENUE CALCULATOR (Illustrative) */
+(function(){
+  const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
+  const sliders = {
+    community: document.getElementById("calc-community"),
+    institution: document.getElementById("calc-institution"),
+    clinic: document.getElementById("calc-clinic")
+  };
+  const counts = {
+    community: document.getElementById("calc-community-count"),
+    institution: document.getElementById("calc-institution-count"),
+    clinic: document.getElementById("calc-clinic-count")
+  };
+  let billing = "monthly";
+
+  Object.keys(sliders).forEach(key => {
+    sliders[key].value = BUSINESS_PLAN.calcDefaults[key];
+  });
+
+  function update(){
+    let total = 0;
+    Object.keys(sliders).forEach(key => {
+      const count = Number(sliders[key].value);
+      counts[key].textContent = count;
+      const monthly = BUSINESS_PLAN.tiers[key].monthlyPrice;
+      total += billing === "annual"
+        ? count * monthly * BUSINESS_PLAN.annualMonths
+        : count * monthly * 12;
+    });
+    document.getElementById("calc-amount").textContent = fmt(total);
+  }
+
+  Object.values(sliders).forEach(s => s.addEventListener("input", update));
+
+  const billingTabs = document.querySelectorAll('[data-calc-billing]');
+  billingTabs.forEach(btn => {
+    btn.addEventListener("click", () => {
+      billingTabs.forEach(b => b.setAttribute("aria-pressed", "false"));
+      btn.setAttribute("aria-pressed", "true");
+      billing = btn.dataset.calcBilling;
+      update();
+    });
+  });
+
+  update();
+})();
+
+/* VIEW TOGGLE: Genoma Institute / Genoma, synced to the URL hash */
+(function(){
+  const viewTabs = document.querySelectorAll('[data-view].tab');
+  const viewPanels = document.querySelectorAll('[data-view][id^="view-"]');
+
+  function setView(view, updateHash){
+    viewTabs.forEach(t => t.setAttribute("aria-pressed", String(t.dataset.view === view)));
+    viewPanels.forEach(p => p.classList.toggle("is-active", p.dataset.view === view));
+    if (updateHash){
+      history.replaceState(null, "", "#" + view);
+    }
+  }
+
+  viewTabs.forEach(tab => {
+    tab.addEventListener("click", () => setView(tab.dataset.view, true));
+  });
+
+  const initial = window.location.hash === "#genoma" ? "genoma" : "institute";
+  setView(initial, false);
+})();
+
+/* TABLE OF CONTENTS: scroll the active view's matching section into view */
+(function(){
+  document.querySelectorAll('.toc-sidebar button').forEach(btn => {
+    btn.addEventListener("click", () => {
+      const activePanel = document.querySelector('[data-view][id^="view-"].is-active');
+      if (!activePanel) return;
+      const target = activePanel.querySelector('[data-section="' + btn.dataset.goto + '"]');
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
